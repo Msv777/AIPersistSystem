@@ -1,0 +1,78 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="ButtonSurface" Color="#293C47"/>
+    <SolidColorBrush x:Key="ButtonText" Color="#C4E4E5"/>
+    <SolidColorBrush x:Key="HoverSurface" Color="#3A505B"/>
+    <SolidColorBrush x:Key="Accent" Color="#A8F5DF"/>
+    <SolidColorBrush x:Key="ScopeText" Color="#B9CCD6"/>
+    <SolidColorBrush x:Key="ScopeSelection" Color="#A8EFDA"/>
+    <SolidColorBrush x:Key="ScopeSelectionText" Color="#132B32"/>
+    <SolidColorBrush x:Key="Outline" Color="#588497"/>
+    <SolidColorBrush x:Key="PlaceholderText" Color="#AEC0CC"/>
+    <SolidColorBrush x:Key="SearchText" Color="#F5F9FB"/>
+    <SolidColorBrush x:Key="ScopeSurface" Color="#222F3B"/>
+    <SolidColorBrush x:Key="ScopeOutline" Color="#405463"/>
+    <SolidColorBrush x:Key="ProgressTrack" Color="#56707C"/>
+    <SolidColorBrush x:Key="WarningAccent" Color="#F2B84B"/>
+    <SolidColorBrush x:Key="DimOutline" Color="#516873"/>
+    <SolidColorBrush x:Key="CardSurface" Color="#F21E2D38"/>
+    <SolidColorBrush x:Key="SelectedSurface" Color="#F2314A56"/>
+    <SolidColorBrush x:Key="SelectedAccent" Color="#A8EFDA"/>
+    <SolidColorBrush x:Key="CardMeta" Color="#A8C7D1"/>
+    <SolidColorBrush x:Key="CardText" Color="#F2F7F9"/>
+    <SolidColorBrush x:Key="MoreMatchBadgeBg" Color="#3DFFD426"/>
+    <SolidColorBrush x:Key="MoreMatchBadgeBorder" Color="#B8FFE44D"/>
+    <SolidColorBrush x:Key="MoreMatchBadgeText" Color="#FFEB66"/>
+    <SolidColorBrush x:Key="MarkerHighlightText" Color="#1C1500"/>
+    <DrawingBrush x:Key="MarkerHighlightBrush" Stretch="Fill" Viewbox="0,0,100,24" ViewboxUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Geometry="M 2.8,4.0 C 26,3.1 62,4.4 98.5,3.3 L 96.4,20.4 C 65,21.3 30,20.2 0.9,20.9 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                            <GradientStop Color="#8CF5D033" Offset="0"/>
+                            <GradientStop Color="#EEFFE84D" Offset="0.06"/>
+                            <GradientStop Color="#F5FFF16B" Offset="0.50"/>
+                            <GradientStop Color="#EAFFE347" Offset="0.93"/>
+                            <GradientStop Color="#73F2CE30" Offset="1"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M 4.5,6.4 C 31,5.6 64,6.9 95.8,5.9 L 94.3,17.2 C 63,18.0 32,16.9 3.0,17.6 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                            <GradientStop Color="#38FFF79A" Offset="0"/>
+                            <GradientStop Color="#4AFFFAAC" Offset="0.48"/>
+                            <GradientStop Color="#28FFF078" Offset="1"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <SolidColorBrush x:Key="EmptySurface" Color="#EF1E2D38"/>
+    <SolidColorBrush x:Key="EmptyText" Color="#D0E2E8"/>
+    <SolidColorBrush x:Key="StatusSurface" Color="#F421343E"/>
+    <SolidColorBrush x:Key="StatusText" Color="#D4EAEF"/>
+    <SolidColorBrush x:Key="ScopeFocus" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="WindowText" Color="#F1F6F8"/>
+    <Color x:Key="SearchShadow">#080F16</Color>
+    <SolidColorBrush x:Key="SearchShadowBrush" Color="#080F16"/>
+    <LinearGradientBrush x:Key="SearchSurface" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF263C49" Offset="0"/>
+        <GradientStop Color="#FC182632" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="DialogSurface" Color="#F216222C"/>
+    <SolidColorBrush x:Key="DialogHeaderSurface" Color="#FF1C2B36"/>
+    <SolidColorBrush x:Key="TurnFocusSurface" Color="#48314A56"/>
+    <SolidColorBrush x:Key="UserBubbleSurface" Color="#FF243B4A"/>
+    <SolidColorBrush x:Key="UserBubbleBorder" Color="#FF3F657A"/>
+    <SolidColorBrush x:Key="ToolGroupSurface" Color="#FF1A2833"/>
+    <SolidColorBrush x:Key="ToolGroupBorder" Color="#FF314754"/>
+    <SolidColorBrush x:Key="ToolDetailSurface" Color="#FF111C24"/>
+    <SolidColorBrush x:Key="CodeBlockSurface" Color="#FF0F1921"/>
+    <SolidColorBrush x:Key="CodeBlockBorder" Color="#FF2B3F4D"/>
+    <SolidColorBrush x:Key="InlineCodeSurface" Color="#FF253744"/>
+    <SolidColorBrush x:Key="ErrorBadgeSurface" Color="#38F26B5B"/>
+    <SolidColorBrush x:Key="ErrorBadgeText" Color="#FFFF9E94"/>
+</ResourceDictionary>

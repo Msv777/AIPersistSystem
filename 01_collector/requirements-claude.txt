@@ -1,0 +1,2 @@
+# Official offline session history API. Install only into temp/tools/claude-python.
+claude-agent-sdk==0.2.170

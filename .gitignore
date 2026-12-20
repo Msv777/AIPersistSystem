@@ -1,0 +1,28 @@
+temp/
+# Local build outputs
+03_retrieval/gui/build/
+03_retrieval/gui/quick_search/bin/
+03_retrieval/gui/quick_search/obj/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Local private archive repo (create your own private git repo here)
+02_storage/
+
+# Optional upstream collectors fetched locally via setup_upstreams.ps1
+01_collector/Cursor/
+01_collector/CodexSessionExport/
+
+# Local collector runtime state, credentials and logs (never commit)
+01_collector/**/state/
+
+# Layer 3 derived local indexes (rebuildable anytime)
+03_retrieval/AIrecall/bin/
+03_retrieval/AIrecall/data/
+**/.session_cache.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+03_retrieval/**/index/

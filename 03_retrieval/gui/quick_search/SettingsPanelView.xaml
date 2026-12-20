@@ -1,0 +1,186 @@
+<UserControl x:Class="QuickSearch.SettingsPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <Style x:Key="SettingField" TargetType="TextBox">
+                <Setter Property="Background" Value="{DynamicResource ScopeSurface}"/>
+                <Setter Property="Foreground" Value="{DynamicResource SearchText}"/>
+                <Setter Property="CaretBrush" Value="{DynamicResource SearchText}"/>
+                <Setter Property="SelectionBrush" Value="{DynamicResource ScopeSelection}"/>
+                <Setter Property="SelectionTextBrush" Value="{DynamicResource ScopeSelectionText}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ScopeOutline}"/>
+                <Setter Property="Padding" Value="10,6"/>
+                <Setter Property="MinHeight" Value="34"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Field" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                                    CornerRadius="8">
+                                <ScrollViewer x:Name="PART_ContentHost" Background="Transparent"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                    <Setter TargetName="Field" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="SettingOption" TargetType="ComboBoxItem">
+                <Setter Property="Foreground" Value="{DynamicResource SearchText}"/>
+                <Setter Property="Padding" Value="9,6"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBoxItem">
+                            <Border x:Name="Option" Background="Transparent" CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsHighlighted" Value="True">
+                                    <Setter TargetName="Option" Property="Background" Value="{DynamicResource HoverSurface}"/>
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Option" Property="Background" Value="{DynamicResource ScopeSelection}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource ScopeSelectionText}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="SettingChoice" TargetType="ComboBox">
+                <Setter Property="Background" Value="{DynamicResource ScopeSurface}"/>
+                <Setter Property="Foreground" Value="{DynamicResource SearchText}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource ScopeOutline}"/>
+                <Setter Property="MinHeight" Value="34"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="ItemContainerStyle" Value="{StaticResource SettingOption}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBox">
+                            <Grid>
+                                <Border x:Name="Field" Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8">
+                                    <Grid>
+                                        <ToggleButton Focusable="False" ClickMode="Press" Cursor="Hand"
+                                                      IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                            <ToggleButton.Template>
+                                                <ControlTemplate TargetType="ToggleButton">
+                                                    <Border Background="Transparent" CornerRadius="8"/>
+                                                </ControlTemplate>
+                                            </ToggleButton.Template>
+                                        </ToggleButton>
+                                        <DockPanel IsHitTestVisible="False" Margin="10,0">
+                                            <Path DockPanel.Dock="Right" Data="M 0,0 L 4,4 L 8,0"
+                                                  Stroke="{DynamicResource ScopeText}" StrokeThickness="1.4"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"/>
+                                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                              VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </Grid>
+                                </Border>
+                                <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom"
+                                       PopupAnimation="Fade" IsOpen="{TemplateBinding IsDropDownOpen}">
+                                    <Border x:Name="Dropdown" Margin="0,4,0,0" Padding="4" CornerRadius="9"
+                                            MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                            Background="{DynamicResource ScopeSurface}" BorderBrush="{DynamicResource ScopeOutline}"
+                                            BorderThickness="1">
+                                        <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Field" Property="Background" Value="{DynamicResource HoverSurface}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                    <Setter TargetName="Field" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                </Trigger>
+                                <Trigger Property="IsDropDownOpen" Value="True">
+                                    <Setter TargetName="Field" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Border Background="{DynamicResource SearchSurface}"
+            BorderBrush="{DynamicResource Outline}" BorderThickness="1" CornerRadius="14" Padding="18,14">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,13">
+                <Button DockPanel.Dock="Right" Content="返回" Click="OnBackClick" Style="{DynamicResource ToolButton}"/>
+                <TextBlock Text="设置" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Grid Margin="0,0,0,13">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="148"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="查询天数" Margin="0,0,0,4"/>
+                    <TextBox x:Name="SearchDaysField" x:FieldModifier="internal" AutomationProperties.Name="查询天数"
+                             AutomationProperties.AutomationId="SearchDays"
+                             Style="{StaticResource SettingField}" MaxLength="10"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Margin="0,17,0,0" VerticalAlignment="Center"
+                           Foreground="{DynamicResource PlaceholderText}"
+                           Text="普通搜索 · 默认 30 天，0 为全部时间，正整数查最近对应天数"/>
+            </Grid>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="148"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="150"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,12,9">
+                    <TextBlock Text="API 格式" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="ApiFormat" x:FieldModifier="internal" AutomationProperties.AutomationId="ApiFormat"
+                              Style="{StaticResource SettingChoice}" SelectionChanged="OnFormatChanged">
+                        <ComboBoxItem Content="Gemini"/>
+                        <ComboBoxItem Content="OpenAI"/>
+                        <ComboBoxItem Content="Claude"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,12,9">
+                    <TextBlock Text="API Key 环境变量名" Margin="0,0,0,4"/>
+                    <TextBox x:Name="ApiKeyVariable" x:FieldModifier="internal" AutomationProperties.AutomationId="ApiKeyVariable"
+                             Style="{StaticResource SettingField}" MaxLength="128"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Margin="0,0,0,9">
+                    <TextBlock Text="提问快捷键" Margin="0,0,0,4"/>
+                    <TextBox x:Name="AnswerShortcut" x:FieldModifier="internal" AutomationProperties.AutomationId="AnswerShortcut"
+                             Style="{StaticResource SettingField}" MaxLength="45"/>
+                </StackPanel>
+            </Grid>
+            <TextBlock Text="模型" Margin="0,4,0,4"/>
+            <TextBox x:Name="ApiModel" x:FieldModifier="internal" AutomationProperties.AutomationId="ApiModel"
+                     Style="{StaticResource SettingField}" MaxLength="128"/>
+            <TextBlock Text="API 地址" Margin="0,12,0,4"/>
+            <TextBox x:Name="ApiEndpoint" x:FieldModifier="internal" AutomationProperties.AutomationId="ApiEndpoint"
+                     Style="{StaticResource SettingField}" MaxLength="512"/>
+            <TextBlock Text="提问会把少量命中的历史片段发给所选 API。" Margin="0,12,0,0"
+                       Foreground="{DynamicResource PlaceholderText}" TextWrapping="Wrap"/>
+            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                <Button x:Name="TestApiButton" x:FieldModifier="internal" Content="测试连接" Click="OnTestClick" Margin="0,0,8,0"
+                        AutomationProperties.AutomationId="TestApi" Style="{DynamicResource ToolButton}"/>
+                <Button Content="保存" Click="OnSaveClick" AutomationProperties.AutomationId="SaveAnswerSettings"
+                        Style="{DynamicResource ToolButton}"/>
+                <TextBlock x:Name="ApiStatus" x:FieldModifier="internal" Margin="12,0,0,0" VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="ApiStatus" Foreground="{DynamicResource PlaceholderText}"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
